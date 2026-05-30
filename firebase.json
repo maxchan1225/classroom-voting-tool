@@ -1,5 +1,10 @@
 {
   "firestore": {
     "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", ".firebaserc", ".git", ".gitignore"],
+    "rewrites": []
   }
 }
