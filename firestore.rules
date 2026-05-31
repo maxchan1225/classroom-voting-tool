@@ -7,6 +7,9 @@ service cloud.firestore {
     match /votes/{document} {
       allow read, write: if true;
     }
+    match /registrations/{document} {
+      allow read, write: if true;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

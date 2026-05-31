@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員報名表</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e4e9f0 100%); display: flex; justify-content: center; padding: 40px 16px; }
+    .container { max-width: 640px; width: 100%; }
+    .header { text-align: center; margin-bottom: 28px; }
+    .header h1 { font-size: 22px; color: #1a1a2e; margin-bottom: 6px; }
+    .header .badge { display: inline-block; background: #e63946; color: white; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 20px; margin-bottom: 12px; }
+    .header .date { color: #555; font-size: 14px; }
+    .card { background: white; border-radius: 14px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    .card-title { font-size: 17px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #eef1ff; }
+    .section-desc { font-size: 14px; color: #555; line-height: 1.8; margin-bottom: 20px; padding: 14px 18px; background: #f8f9ff; border-radius: 10px; border-left: 4px solid #4a6cf7; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 6px; }
+    .form-group label .required { color: #e63946; }
+    .form-group .hint { font-size: 12px; color: #999; margin-top: 4px; }
+    input[type="text"] { width: 100%; padding: 11px 14px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 15px; transition: 0.15s; }
+    input[type="text"]:focus { outline: none; border-color: #4a6cf7; box-shadow: 0 0 0 3px rgba(74,108,247,0.12); }
+    select { width: 100%; padding: 11px 14px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 15px; background: white; cursor: pointer; }
+    select:focus { outline: none; border-color: #4a6cf7; box-shadow: 0 0 0 3px rgba(74,108,247,0.12); }
+    .radio-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .radio-group label { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1.5px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 400; font-size: 14px; transition: 0.15s; }
+    .radio-group label:hover { border-color: #4a6cf7; background: #f8f9ff; }
+    .radio-group input:checked + span { color: #4a6cf7; font-weight: 600; }
+    .radio-group input:checked ~ .radio-label { border-color: #4a6cf7; background: #eef1ff; }
+    .radio-group input { display: none; }
+    .radio-group label.selected { border-color: #4a6cf7; background: #eef1ff; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .btn-primary { background: linear-gradient(135deg, #4a6cf7, #3b5de7); color: white; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(74,108,247,0.3); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .msg { margin-top: 16px; padding: 16px 20px; border-radius: 10px; font-size: 14px; display: none; line-height: 1.6; }
+    .msg.success { display: block; background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+    .msg.error { display: block; background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+    .loading { display: none; text-align: center; margin-top: 12px; color: #666; font-size: 14px; }
+    .loading .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid #ddd; border-top-color: #4a6cf7; border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 8px; vertical-align: middle; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .footer { text-align: center; color: #999; font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <span class="badge">會員專用</span>
+      <h1>2026 澳門國際數智教育大會<br>會員報名表</h1>
+      <p class="date">📅 2026年6月13日 上午9:30-12:30 · 氹仔美獅美高梅酒店</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 表單說明</div>
+      <div class="section-desc">
+        各位會員：<br><br>
+        《2026 澳門國際數智教育大會暨第三屆數智時代粵港澳大灣區中小學教育創新發展論壇》將於 2026年6月13日上午9:30-12:30在氹仔美獅美高梅酒店舉行，活動主題為 <strong>「數智 AI+教育」的深度實踐</strong>，內容聚焦人工智能與教育深度融合，邀請人工智能、基礎教育、學校管理及教育科技領域專家，共同探討數智時代教育改革與教師專業發展。<br><br>
+        有意參加的會員，請填寫以下資料，以便協會統一登記及後續通知。
+      </div>
+
+      <div class="card-title">📝 報名資料</div>
+
+      <div class="form-group">
+        <label>姓名 <span class="required">*</span></label>
+        <input type="text" id="name" placeholder="請輸入姓名">
+      </div>
+
+      <div class="form-group">
+        <label>所屬學校／機構 <span class="required">*</span></label>
+        <input type="text" id="school" placeholder="請輸入學校或機構名稱">
+      </div>
+
+      <div class="form-group">
+        <label>職務 <span class="required">*</span></label>
+        <div class="radio-group" id="positionGroup">
+          <label data-value="校長" class="position-option"><input type="radio" name="position" value="校長"><span>校長</span></label>
+          <label data-value="副校長" class="position-option"><input type="radio" name="position" value="副校長"><span>副校長</span></label>
+          <label data-value="主任" class="position-option"><input type="radio" name="position" value="主任"><span>主任</span></label>
+          <label data-value="教師" class="position-option"><input type="radio" name="position" value="教師"><span>教師</span></label>
+          <label data-value="教研人員" class="position-option"><input type="radio" name="position" value="教研人員"><span>教研人員</span></label>
+          <label data-value="其他" class="position-option"><input type="radio" name="position" value="其他"><span>其他</span></label>
+        </div>
+      </div>
+
+      <div class="form-group" id="otherPositionGroup" style="display:none;">
+        <label>請說明職務</label>
+        <input type="text" id="otherPosition" placeholder="請輸入職務名稱">
+      </div>
+
+      <button class="btn btn-primary" id="submitBtn" onclick="submitForm()">✅ 提交報名</button>
+      <div class="loading" id="loading"><span class="spinner"></span>提交中，請稍候...</div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="footer">主辦單位保留最終解釋權利</div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBElQCJTn7DREGG9e_fw8J0RneEqxjHS1o",
+      authDomain: "teachingtest-49f7a.firebaseapp.com",
+      projectId: "teachingtest-49f7a",
+      storageBucket: "teachingtest-49f7a.appspot.com",
+      messagingSenderId: "354918792935",
+      appId: "1:354918792935:web:e2fe6038efa1e80975dd7c"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    document.querySelectorAll('.position-option').forEach(el => {
+      el.addEventListener('click', function() {
+        document.querySelectorAll('.position-option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+        this.querySelector('input').checked = true;
+        const val = this.dataset.value;
+        document.getElementById('otherPositionGroup').style.display = val === '其他' ? 'block' : 'none';
+      });
+    });
+
+    function showMsg(msg, type) {
+      const el = document.getElementById('msg');
+      el.className = 'msg ' + type;
+      el.textContent = msg;
+    }
+
+    async function submitForm() {
+      const name = document.getElementById('name').value.trim();
+      const school = document.getElementById('school').value.trim();
+      const selectedPos = document.querySelector('input[name="position"]:checked');
+      const position = selectedPos ? selectedPos.value : '';
+      let finalPosition = position;
+      if (position === '其他') {
+        const other = document.getElementById('otherPosition').value.trim();
+        if (!other) { showMsg('請填寫職務名稱', 'error'); return; }
+        finalPosition = '其他：' + other;
+      }
+
+      if (!name) { showMsg('請輸入姓名', 'error'); return; }
+      if (!school) { showMsg('請輸入所屬學校／機構', 'error'); return; }
+      if (!position) { showMsg('請選擇職務', 'error'); return; }
+
+      document.getElementById('submitBtn').disabled = true;
+      document.getElementById('loading').style.display = 'block';
+      showMsg('', '');
+
+      try {
+        await db.collection('registrations').add({
+          name, school, position: finalPosition,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        showMsg('感謝填寫！協會將根據報名情況統一跟進，並於稍後透過微信或電話通知活動安排及報名確認資訊。', 'success');
+        document.getElementById('name').value = '';
+        document.getElementById('school').value = '';
+        document.querySelectorAll('.position-option').forEach(o => { o.classList.remove('selected'); o.querySelector('input').checked = false; });
+        document.getElementById('otherPositionGroup').style.display = 'none';
+        document.getElementById('otherPosition').value = '';
+      } catch (e) {
+        showMsg('提交失敗：' + e.message, 'error');
+      } finally {
+        document.getElementById('submitBtn').disabled = false;
+        document.getElementById('loading').style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
